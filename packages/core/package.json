@@ -1,0 +1,18 @@
+{
+  "name": "@objection-git/core",
+  "version": "1.0.0",
+  "description": "Core diff parser, static forensic rules, offline courtroom script generator, and Multi-Agent adversarial engine for Objection.git.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}
