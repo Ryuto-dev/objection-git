@@ -62,6 +62,19 @@ new file mode 100644
     expect(script.beats.some((b) => b.cutIn === 'NOT_GUILTY')).toBe(true);
   });
 
+  it('does not falsely flag security keywords mentioned inside Markdown documentation files', () => {
+    const docsDiff = `diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -1,2 +1,4 @@
++# Security Guide
++Never write \`eval(input)\` or \`catch (e) {}\` in production!`;
+
+    const parsed = parseUnifiedDiff(docsDiff);
+    const evidence = runForensicAnalysis(parsed, { commitMessage: 'docs: add security notes' }, 'en');
+    expect(evidence).toHaveLength(0);
+  });
+
   it('loads all built-in preset cases in both English and Chinese and formats PR Markdown + Badges', () => {
     for (const preset of PRESET_CASES) {
       for (const locale of ['en', 'zh'] as const) {

@@ -518,9 +518,12 @@ export function runForensicAnalysis(
 
   const nextId = () => `EX-${String(counter++).padStart(2, '0')}`;
 
-  // 1. Line-level forensic scan across added lines
+  // 1. Line-level forensic scan across added lines (skip plain documentation prose files)
   for (const file of parsed.files) {
     if (file.isBinary) continue;
+    if (/\.(?:md|mdx|txt|rst|adoc|csv)$/i.test(file.newPath) || /(^|\/)LICENSE$/i.test(file.newPath)) {
+      continue;
+    }
     const isTestFile = /\.(test|spec)\.[jt]sx?$|__tests__|test_/i.test(file.newPath);
 
     for (const hunk of file.hunks) {
