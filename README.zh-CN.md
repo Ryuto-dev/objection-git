@@ -6,6 +6,7 @@
 <p>开源<strong>多智能体（Multi-Agent）像素代码法庭</strong>：把任意 Git Commit、Pull Request 或 Vibe Coding 改动送上法庭，由检察官与辩护律师拍桌对线、行号举证、大喊<strong>「异议！」</strong>，并一键导出极具传播力的<strong>高清《最高代码法院·刑事判决书》海报</strong>。</p>
 
 <p>
+  <a href="https://a794756267.github.io/objection-git/"><strong>⚖️ 在线秒玩 Demo</strong></a> ·
   <a href="./README.md">English</a> ·
   <a href="#-核心亮点">核心亮点</a> ·
   <a href="#-快速开始">快速开始</a> ·
@@ -14,6 +15,7 @@
 </p>
 
 <p>
+  <a href="https://a794756267.github.io/objection-git/"><img src="https://img.shields.io/badge/在线体验-打开即玩-ef4444?style=for-the-badge" alt="在线体验" /></a>
   <img src="https://img.shields.io/badge/无需_API_Key-打开即玩-16a34a?style=for-the-badge" alt="无需 API Key" />
   <img src="https://img.shields.io/badge/Multi--Agent-4阶段多模型对抗-dc2626?style=for-the-badge" alt="Multi-Agent" />
   <img src="https://img.shields.io/badge/音频引擎-8--Bit_Web_Audio-d97706?style=for-the-badge" alt="8-Bit 音频" />
@@ -65,7 +67,7 @@
 ### 1. 本地启动像素法庭 Web 端
 
 ```bash
-git clone https://github.com/your-username/objection-git.git
+git clone https://github.com/a794756267/objection-git.git
 cd objection-git
 pnpm install
 pnpm dev

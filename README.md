@@ -6,6 +6,7 @@
 <p>An Ace Attorney-style <strong>Multi-Agent pixel courtroom</strong> that cross-examines Git commits, Pull Requests, and vibe-coded diffs — complete with original 8-bit chiptune drama, interactive judge rulings, and shareable <strong>Official Verdict Posters</strong>.</p>
 
 <p>
+  <a href="https://a794756267.github.io/objection-git/"><strong>⚖️ Live Online Demo</strong></a> ·
   <a href="./README.zh-CN.md">简体中文</a> ·
   <a href="#-features">Features</a> ·
   <a href="#-quick-start">Quick Start</a> ·
@@ -14,6 +15,7 @@
 </p>
 
 <p>
+  <a href="https://a794756267.github.io/objection-git/"><img src="https://img.shields.io/badge/Live_Demo-Play_Now-ef4444?style=for-the-badge" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/Zero_API_Key-Play_Instantly-16a34a?style=for-the-badge" alt="Zero API Key" />
   <img src="https://img.shields.io/badge/Multi--Agent-4--Stage_Clash-dc2626?style=for-the-badge" alt="Multi-Agent" />
   <img src="https://img.shields.io/badge/Audio-8--Bit_Web_Audio-d97706?style=for-the-badge" alt="Web Audio Chiptune" />
@@ -66,7 +68,7 @@ Every developer has pushed a 3:14 AM hotfix with an empty `catch (e) {}`, a hard
 ### 1. Run Locally (Web Courtroom)
 
 ```bash
-git clone https://github.com/your-username/objection-git.git
+git clone https://github.com/a794756267/objection-git.git
 cd objection-git
 pnpm install
 pnpm dev
