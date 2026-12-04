@@ -16,15 +16,18 @@
 
 <p>
   <a href="https://a794756267.github.io/objection-git/"><img src="https://img.shields.io/badge/在线体验-打开即玩-ef4444?style=for-the-badge" alt="在线体验" /></a>
+  <a href="https://github.com/a794756267/objection-git/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/a794756267/objection-git/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI Status" /></a>
   <img src="https://img.shields.io/badge/无需_API_Key-打开即玩-16a34a?style=for-the-badge" alt="无需 API Key" />
   <img src="https://img.shields.io/badge/Multi--Agent-4阶段多模型对抗-dc2626?style=for-the-badge" alt="Multi-Agent" />
-  <img src="https://img.shields.io/badge/音频引擎-8--Bit_Web_Audio-d97706?style=for-the-badge" alt="8-Bit 音频" />
   <img src="https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge" alt="MIT" />
 </p>
 
 <br />
 
-<img src="./docs/screenshots/prosecutor-objection.png" alt="Objection.git 像素法庭实机画面" width="90%" />
+<a href="https://a794756267.github.io/objection-git/">
+  <img src="./docs/screenshots/demo.gif" alt="Objection.git 像素法庭动态演示" width="90%" />
+</a>
+<p><sub>▲ 点击上方动图即可直接进入在线像素法庭体验 — 无需任何 API Key！</sub></p>
 
 </div>
 

@@ -16,15 +16,18 @@
 
 <p>
   <a href="https://a794756267.github.io/objection-git/"><img src="https://img.shields.io/badge/Live_Demo-Play_Now-ef4444?style=for-the-badge" alt="Live Demo" /></a>
+  <a href="https://github.com/a794756267/objection-git/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/a794756267/objection-git/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI Status" /></a>
   <img src="https://img.shields.io/badge/Zero_API_Key-Play_Instantly-16a34a?style=for-the-badge" alt="Zero API Key" />
   <img src="https://img.shields.io/badge/Multi--Agent-4--Stage_Clash-dc2626?style=for-the-badge" alt="Multi-Agent" />
-  <img src="https://img.shields.io/badge/Audio-8--Bit_Web_Audio-d97706?style=for-the-badge" alt="Web Audio Chiptune" />
   <img src="https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge" alt="MIT License" />
 </p>
 
 <br />
 
-<img src="./docs/screenshots/prosecutor-objection.png" alt="Objection.git Pixel Courtroom — Prosecutor Lint Edgeworth cross-examining EX-01" width="90%" />
+<a href="https://a794756267.github.io/objection-git/">
+  <img src="./docs/screenshots/demo.gif" alt="Objection.git Live Pixel Courtroom Demo — OBJECTION!, Cross-Examination & Official Verdict Poster" width="90%" />
+</a>
+<p><sub>▲ Click the courtroom above to launch the live browser demo — zero API key required!</sub></p>
 
 </div>
 
