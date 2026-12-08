@@ -27,6 +27,14 @@ interface AgentPipelineBarProps {
 }
 
 function localizeModelLabel(label: string, locale: Locale): string {
+  if (locale === 'ja') {
+    if (label.startsWith('Static AST/Regex Forensics')) return 'ローカル静的法医エンジン v2';
+    if (label === 'Offline Courtroom Director') return 'オフライン法廷演出エンジン';
+    if (label.startsWith('Canonical Verdict Engine') || label === 'Deterministic Verdict Engine') {
+      return '統一確定裁決エンジン v2';
+    }
+    return label;
+  }
   if (locale !== 'zh') return label;
   if (label.startsWith('Static AST/Regex Forensics')) return '本地静态法医引擎 v2';
   if (label === 'Offline Courtroom Director') return '离线庭审导演引擎';
@@ -37,11 +45,19 @@ function localizeModelLabel(label: string, locale: Locale): string {
 }
 
 function formatSummary(summary: string, locale: Locale): string {
-  let out = summary.replace(/NOT_GUILTY/g, locale === 'zh' ? '无罪' : 'NOT GUILTY');
   if (locale === 'zh') {
-    out = out.replace(/^GUILTY\b/, '有罪').replace(/^PROBATION\b/, '缓刑');
+    return summary
+      .replace(/NOT_GUILTY/g, '无罪')
+      .replace(/^GUILTY\b/, '有罪')
+      .replace(/^PROBATION\b/, '缓刑');
   }
-  return out;
+  if (locale === 'ja') {
+    return summary
+      .replace(/NOT_GUILTY/g, '無罪')
+      .replace(/^GUILTY\b/, '有罪')
+      .replace(/^PROBATION\b/, '執行猶予');
+  }
+  return summary.replace(/NOT_GUILTY/g, 'NOT GUILTY');
 }
 
 export const AgentPipelineBar: React.FC<AgentPipelineBarProps> = ({
@@ -64,7 +80,18 @@ export const AgentPipelineBar: React.FC<AgentPipelineBarProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-400">
         <span className="inline-flex items-center gap-1.5 text-amber-300">
           <Cpu className="h-3.5 w-3.5" />
-          {isZh ? 'Objection.git V2 多智能体审查可观测台' : 'Objection.git V2 Agent Observability'}
+          {isZh
+            ? 'Objection.git V2 多智能体审查可观测台'
+            : locale === 'ja'
+              ? 'Objection.git V2 マルチエージェント審査モニター'
+              : 'Objection.git V2 Agent Observability'}
+        </span>
+        <span className="font-mono text-[10px] text-slate-500">
+          {isZh
+            ? '法医取证 → 检方起诉 → 辩方质询 → 法官裁决'
+            : locale === 'ja'
+              ? '法医取証 → 起訴 → 反対尋問 → 判決'
+              : 'Clerk → Prosecutor → Defense → Judge'}
         </span>
 
         <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">

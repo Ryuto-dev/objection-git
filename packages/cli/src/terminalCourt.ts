@@ -19,24 +19,25 @@ const ANSI = {
 export function renderTerminalCourtroom(script: TrialScript): string {
   const { verdict, metadata, locale, coverage, telemetry } = script;
   const isZh = locale === 'zh';
+  const isJa = locale === 'ja';
   const lines: string[] = [];
 
   lines.push('');
   lines.push(`${ANSI.yellow}${ANSI.bold}╔══════════════════════════════════════════════════════════════╗${ANSI.reset}`);
   lines.push(
     `${ANSI.yellow}${ANSI.bold}║  ⚖️  OBJECTION.GIT V2 — ${
-      isZh ? '最高代码法院 · 终端庭审速报' : 'SUPREME CODE COURT (CLI)   '
+      isZh ? '最高代码法院 · 终端庭审速报' : isJa ? '最高コード裁判所・CLI速報 ' : 'SUPREME CODE COURT (CLI)   '
     }         ║${ANSI.reset}`,
   );
   lines.push(`${ANSI.yellow}${ANSI.bold}╚══════════════════════════════════════════════════════════════╝${ANSI.reset}`);
   lines.push(
-    `  ${ANSI.cyan}${isZh ? '案件编号' : 'Case No.'}:${ANSI.reset} ${ANSI.bold}${verdict.caseNumber}${ANSI.reset}   ${ANSI.cyan}${
-      isZh ? '涉案对象' : 'Target'
+    `  ${ANSI.cyan}${isZh ? '案件编号' : isJa ? '事件番号' : 'Case No.'}:${ANSI.reset} ${ANSI.bold}${verdict.caseNumber}${ANSI.reset}   ${ANSI.cyan}${
+      isZh ? '涉案对象' : isJa ? '被告リポジトリ' : 'Target'
     }:${ANSI.reset} ${metadata.repoName} (${metadata.refLabel})`,
   );
   lines.push(
-    `  ${ANSI.cyan}${isZh ? '改动范围' : 'Diff'}:${ANSI.reset} ${metadata.filesChanged} files (${ANSI.green}+${metadata.additions}${ANSI.reset} / ${ANSI.red}-${metadata.deletions}${ANSI.reset})   ${ANSI.cyan}${
-      isZh ? '作者' : 'Author'
+    `  ${ANSI.cyan}${isZh ? '改动范围' : isJa ? '変更範囲' : 'Diff'}:${ANSI.reset} ${metadata.filesChanged} files (${ANSI.green}+${metadata.additions}${ANSI.reset} / ${ANSI.red}-${metadata.deletions}${ANSI.reset})   ${ANSI.cyan}${
+      isZh ? '作者' : isJa ? '作者' : 'Author'
     }:${ANSI.reset} @${metadata.author}`,
   );
 
@@ -73,15 +74,29 @@ export function renderTerminalCourtroom(script: TrialScript): string {
 
   // Charges
   lines.push(
-    `${ANSI.bold}${ANSI.red}▶ ${isZh ? '成立缺陷指控' : 'CONFIRMED CHARGES'} (${verdict.charges.length})${ANSI.reset}${
+    `${ANSI.bold}${ANSI.red}▶ ${
+      isZh ? '成立缺陷指控' : isJa ? '確定した欠陥の告発' : 'CONFIRMED CHARGES'
+    } (${verdict.charges.length})${ANSI.reset}${
       typeof verdict.rejectedFindingsCount === 'number' && verdict.rejectedFindingsCount > 0
-        ? ` ${ANSI.dim}(${isZh ? `已驳回误报 ${verdict.rejectedFindingsCount} 项` : `${verdict.rejectedFindingsCount} false positive(s) dismissed`})${ANSI.reset}`
+        ? ` ${ANSI.dim}(${
+            isZh
+              ? `已驳回误报 ${verdict.rejectedFindingsCount} 项`
+              : isJa
+                ? `誤検知 ${verdict.rejectedFindingsCount} 件を棄却`
+                : `${verdict.rejectedFindingsCount} false positive(s) dismissed`
+          })${ANSI.reset}`
         : ''
     }`,
   );
   if (verdict.charges.length === 0) {
     lines.push(
-      `  ${ANSI.green}✓ ${isZh ? '零成立缺陷指控！代码通过法庭检验。' : 'Zero confirmed defects! Code withstood courtroom scrutiny.'}${ANSI.reset}`,
+      `  ${ANSI.green}✓ ${
+        isZh
+          ? '零成立缺陷指控！代码通过法庭检验。'
+          : isJa
+            ? '確定した欠陥はゼロ！コードは法廷の審理に耐えました。'
+            : 'Zero confirmed defects! Code withstood courtroom scrutiny.'
+      }${ANSI.reset}`,
     );
   } else {
     for (const c of verdict.charges) {
@@ -95,7 +110,9 @@ export function renderTerminalCourtroom(script: TrialScript): string {
   const uncertainItems = (script.evidence ?? []).filter((e) => e.verificationStatus === 'uncertain');
   if (uncertainItems.length > 0) {
     lines.push('');
-    lines.push(`${ANSI.bold}${ANSI.yellow}▶ ${isZh ? '证据待补充疑点' : 'UNCERTAIN / NEEDS CONTEXT'} (${uncertainItems.length})${ANSI.reset}`);
+    lines.push(
+      `${ANSI.bold}${ANSI.yellow}▶ ${isZh ? '证据待补充疑点' : isJa ? '証拠待ちの争点' : 'UNCERTAIN / NEEDS CONTEXT'} (${uncertainItems.length})${ANSI.reset}`,
+    );
     for (const u of uncertainItems) {
       lines.push(`  ${ANSI.yellow}[UNCERTAIN]${ANSI.reset} ${u.title} ${ANSI.dim}@ ${u.filePath}:${u.lineStart}${ANSI.reset}`);
     }
@@ -103,9 +120,9 @@ export function renderTerminalCourtroom(script: TrialScript): string {
   lines.push('');
 
   // Quotes
-  lines.push(`${ANSI.bold}${ANSI.magenta}▶ ${isZh ? '庭审高能交锋' : 'COURTROOM EXCHANGE'}${ANSI.reset}`);
-  lines.push(`  ${ANSI.red}${ANSI.bold}${isZh ? '检察官' : 'Prosecutor'}:${ANSI.reset} “${verdict.prosecutorQuote}”`);
-  lines.push(`  ${ANSI.blue}${ANSI.bold}${isZh ? '辩护律师' : 'Defense'}:${ANSI.reset}    “${verdict.defenseQuote}”`);
+  lines.push(`${ANSI.bold}${ANSI.magenta}▶ ${isZh ? '庭审高能交锋' : isJa ? '法廷攻防ハイライト' : 'COURTROOM EXCHANGE'}${ANSI.reset}`);
+  lines.push(`  ${ANSI.red}${ANSI.bold}${isZh ? '检察官' : isJa ? '検事' : 'Prosecutor'}:${ANSI.reset} “${verdict.prosecutorQuote}”`);
+  lines.push(`  ${ANSI.blue}${ANSI.bold}${isZh ? '辩护律师' : isJa ? '弁護士' : 'Defense'}:${ANSI.reset}    “${verdict.defenseQuote}”`);
   lines.push('');
 
   // Stamp Banner
@@ -121,17 +138,23 @@ export function renderTerminalCourtroom(script: TrialScript): string {
       : verdict.verdict === 'PROBATION'
         ? ' 缓 刑 (PROBATION) '
         : ' 有 罪 (GUILTY) '
-    : ` ${verdict.verdict.replace('_', ' ')} `;
+    : isJa
+      ? verdict.verdict === 'NOT_GUILTY'
+        ? ' 無罪 (NOT GUILTY) '
+        : verdict.verdict === 'PROBATION'
+          ? ' 執行猶予 (PROBATION) '
+          : ' 有罪 (GUILTY) '
+      : ` ${verdict.verdict.replace('_', ' ')} `;
 
   lines.push(
     `  ${stampBg}${ANSI.bold}${stampWord}${ANSI.reset}  ${ANSI.bold}${
-      isZh ? '清白值' : 'Integrity'
+      isZh ? '清白值' : isJa ? '潔白値' : 'Integrity'
     }: ${verdict.integrityScore}/100 (${verdict.grade})${ANSI.reset}`,
   );
   lines.push('');
 
   // Remediation
-  lines.push(`${ANSI.bold}${ANSI.green}▶ ${isZh ? '法院整改罚单' : 'REMEDIATION ORDER'}${ANSI.reset}`);
+  lines.push(`${ANSI.bold}${ANSI.green}▶ ${isZh ? '法院整改罚单' : isJa ? '改善命令リスト' : 'REMEDIATION ORDER'}${ANSI.reset}`);
   verdict.remediationOrder.forEach((step, idx) => {
     lines.push(`  ${idx + 1}. ${step}`);
   });

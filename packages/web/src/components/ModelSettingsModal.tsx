@@ -151,7 +151,7 @@ export const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
           </div>
           <button
             type="button"
-            aria-label={isZh ? '关闭配置窗口' : 'Close settings modal'}
+            aria-label={locale === 'zh' ? '关闭配置窗口' : locale === 'ja' ? '設定ウィンドウを閉じる' : 'Close settings modal'}
             onClick={onClose}
             className="rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:border-amber-400"
           >
@@ -281,7 +281,13 @@ export const ModelSettingsModal: React.FC<ModelSettingsModalProps> = ({
               </div>
 
               <RoleFields
-                title={isZh ? '默认法庭模型（所有角色共享）' : 'Default Courtroom Model'}
+                title={
+                  isZh
+                    ? '默认法庭模型（所有角色共享）'
+                    : locale === 'ja'
+                      ? 'デフォルトの法廷モデル (全役割で共有)'
+                      : 'Default Courtroom Model'
+                }
                 value={draft.defaultModel}
                 locale={locale}
                 onChange={(defaultModel) => setDraft({ ...draft, defaultModel })}
