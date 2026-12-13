@@ -252,7 +252,7 @@ function drawPosterToCanvas(canvas: HTMLCanvasElement, script: TrialScript) {
       ? isZh
         ? `⚠ 已审文件未发现成立缺陷，但因审查未达 100% 完整覆盖，依法不签发完整无罪认证。`
         : isJa
-          ? `⚠ 審査済みファイルに確定した欠陥はありませんが、審査カバレッジが 100% に達していないため、完全無罪の認定は保留します。`
+          ? `⚠ 審査済みに確定欠陥はありませんが、カバレッジが 100% 未満のため完全無罪の認定は保留します。`
           : `⚠ Zero confirmed defects in reviewed files, but full acquittal withheld due to partial coverage.`
       : isZh
         ? '✓ 全量 diff 经静态与多智能体核验无成立重大缺陷，准予合并（LGTM）！'
@@ -283,16 +283,13 @@ function drawPosterToCanvas(canvas: HTMLCanvasElement, script: TrialScript) {
       ctx.fillStyle = tagColor;
       ctx.fillRect(92, cursorY - 22, 118, 30);
       ctx.fillStyle = '#ffffff';
-      ctx.font =
-        isZh || isJa
-          ? '800 17px "Noto Sans SC", "Noto Sans JP", sans-serif'
-          : '700 16px "JetBrains Mono", monospace';
+      ctx.font = isZh || isJa ? `800 17px ${sansFont}` : '700 16px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(tagLabel, 151, cursorY - 2);
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#1f160f';
-      ctx.font = '800 23px "Noto Sans SC", sans-serif';
+      ctx.font = `800 23px ${sansFont}`;
       const chargeLines = wrapText(ctx, c.title, 730, 1);
       ctx.fillText(chargeLines[0] ?? c.title, 226, cursorY);
 
@@ -321,7 +318,7 @@ function drawPosterToCanvas(canvas: HTMLCanvasElement, script: TrialScript) {
   );
 
   ctx.fillStyle = '#fda4af';
-  ctx.font = '700 20px "Noto Sans SC", sans-serif';
+  ctx.font = `700 20px ${sansFont}`;
   const pLines = wrapText(
     ctx,
     `${isZh ? '检察官：' : isJa ? '検事：' : 'Prosecutor: '}“${script.verdict.prosecutorQuote}”`,
@@ -357,6 +354,7 @@ export const VerdictPoster: React.FC<VerdictPosterProps> = ({
 }) => {
   const t = TRANSLATIONS[locale];
   const isZh = locale === 'zh';
+  const isJa = locale === 'ja';
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [copiedKey, setCopiedKey] = useState<'md' | 'badge' | null>(null);
 
@@ -435,7 +433,9 @@ export const VerdictPoster: React.FC<VerdictPosterProps> = ({
               <Briefcase className="h-3.5 w-3.5" />
               {isZh
                 ? `核查证物与人工裁量 (${effectiveScript.evidence.length})`
-                : `Audit Findings & Override (${effectiveScript.evidence.length})`}
+                : isJa
+                  ? `証拠品の確認と人の裁量 (${effectiveScript.evidence.length})`
+                  : `Audit Findings & Override (${effectiveScript.evidence.length})`}
             </button>
           )}
           <button
@@ -466,7 +466,9 @@ export const VerdictPoster: React.FC<VerdictPosterProps> = ({
             <div className="font-extrabold text-amber-300">
               {isZh
                 ? '部分审查提示（未签发完整无罪认证）'
-                : 'Partial Review Notice (Full Acquittal Withheld)'}
+                : isJa
+                  ? '部分審査のお知らせ（完全無罪の認定は保留）'
+                  : 'Partial Review Notice (Full Acquittal Withheld)'}
             </div>
             <p className="mt-0.5 text-amber-100/90">
               {effectiveScript.coverage?.completionNote ?? effectiveScript.verdict.incompleteReason}
@@ -481,17 +483,17 @@ export const VerdictPoster: React.FC<VerdictPosterProps> = ({
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5 font-extrabold text-purple-200">
               <Scale className="h-4 w-4 text-purple-300" />
-              {isZh ? '人机协同裁决对比：' : 'AI vs. Human-Adjusted Verdict:'}
+              {isZh ? '人机协同裁决对比：' : isJa ? 'AI 判定と人の裁量の比較：' : 'AI vs. Human-Adjusted Verdict:'}
             </span>
             <span className="font-mono text-slate-300">
-              {isZh ? 'AI 原始审查结果' : 'AI Original'}:{' '}
+              {isZh ? 'AI 原始审查结果' : isJa ? 'AI の元の判定' : 'AI Original'}:{' '}
               <strong>
                 {effectiveScript.aiOriginalVerdict.verdict} ({effectiveScript.aiOriginalVerdict.integrityScore}/100 ·{' '}
                 {effectiveScript.aiOriginalVerdict.grade})
               </strong>
             </span>
             <span className="font-mono text-amber-300">
-              → {isZh ? '人工复核最终裁决' : 'Final Ruling'}:{' '}
+              → {isZh ? '人工复核最终裁决' : isJa ? '人の裁量を反映した最終判決' : 'Final Ruling'}:{' '}
               <strong>
                 {effectiveScript.verdict.verdict} ({effectiveScript.verdict.integrityScore}/100 ·{' '}
                 {effectiveScript.verdict.grade})
@@ -504,7 +506,7 @@ export const VerdictPoster: React.FC<VerdictPosterProps> = ({
               onClick={onResetHumanOverrides}
               className="rounded border border-purple-400/50 bg-purple-900/50 px-2.5 py-1 font-bold text-purple-100 hover:bg-purple-800/60"
             >
-              {isZh ? '重置全部人工裁量' : 'Reset Overrides'}
+              {isZh ? '重置全部人工裁量' : isJa ? '人の裁量をすべてリセット' : 'Reset Overrides'}
             </button>
           )}
         </div>
@@ -559,7 +561,9 @@ export const VerdictPoster: React.FC<VerdictPosterProps> = ({
                 <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-slate-300">
                   {isZh
                     ? `已过滤/驳回误报 ${effectiveScript.verdict.rejectedFindingsCount} 项`
-                    : `${effectiveScript.verdict.rejectedFindingsCount} FP(s) dismissed`}
+                    : isJa
+                      ? `誤検知 ${effectiveScript.verdict.rejectedFindingsCount} 件を棄却`
+                      : `${effectiveScript.verdict.rejectedFindingsCount} FP(s) dismissed`}
                 </span>
               )}
             </div>

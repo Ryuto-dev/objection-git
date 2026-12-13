@@ -52,22 +52,28 @@ export function renderTerminalCourtroom(script: TrialScript): string {
       coverage.completionStatus === 'complete'
         ? isZh
           ? '✓ 完整覆盖'
-          : '✓ COMPLETE'
+          : isJa
+            ? '✓ 全量カバー'
+            : '✓ COMPLETE'
         : coverage.completionStatus === 'partial'
           ? isZh
             ? '⚠ 部分审查'
-            : '⚠ PARTIAL'
+            : isJa
+              ? '⚠ 部分審査'
+              : '⚠ PARTIAL'
           : isZh
             ? '⚠ 降级离线'
-            : '⚠ DEGRADED';
+            : isJa
+              ? '⚠ オフライン縮退'
+              : '⚠ DEGRADED';
     lines.push(
-      `  ${ANSI.cyan}${isZh ? '审查覆盖' : 'Coverage'}:${ANSI.reset} ${covColor}${ANSI.bold}${covBadge}${ANSI.reset} ${ANSI.dim}${coverage.completionNote}${ANSI.reset}`,
+      `  ${ANSI.cyan}${isZh ? '审查覆盖' : isJa ? '審査カバレッジ' : 'Coverage'}:${ANSI.reset} ${covColor}${ANSI.bold}${covBadge}${ANSI.reset} ${ANSI.dim}${coverage.completionNote}${ANSI.reset}`,
     );
   }
 
   if (telemetry) {
     lines.push(
-      `  ${ANSI.cyan}${isZh ? '模型消耗' : 'Telemetry'}:${ANSI.reset} mode=${telemetry.reviewMode} · calls=${telemetry.apiCallsCount} (fail=${telemetry.failedCallsCount}) · tokens=${telemetry.totalTokens} · ${(telemetry.totalDurationMs / 1000).toFixed(1)}s`,
+      `  ${ANSI.cyan}${isZh ? '模型消耗' : isJa ? 'モデル消費量' : 'Telemetry'}:${ANSI.reset} mode=${telemetry.reviewMode} · calls=${telemetry.apiCallsCount} (fail=${telemetry.failedCallsCount}) · tokens=${telemetry.totalTokens} · ${(telemetry.totalDurationMs / 1000).toFixed(1)}s`,
     );
   }
   lines.push('');

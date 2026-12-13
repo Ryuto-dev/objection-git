@@ -722,7 +722,7 @@ export function runForensicAnalysis(
       category: 'vibe_sin',
       severity: 'major',
       title:
-        locale === 'zh' ? '巨无霸 PR 精神折磨审稿人罪' : locale === 'ja' ? '超巨大 PR レビュイー拷問罪' : 'Cruel & Unusual Mega-Diff (Reviewer Fatigue)',
+        locale === 'zh' ? '巨无霸 PR 精神折磨审稿人罪' : locale === 'ja' ? '超巨大 PR レビュアー拷問罪' : 'Cruel & Unusual Mega-Diff (Reviewer Fatigue)',
       summary:
         locale === 'zh'
           ? `单次改动高达 ${parsed.totalAdditions + parsed.totalDeletions} 行，强迫审稿人只能闭眼打 LGTM。`

@@ -98,6 +98,12 @@ function createCliHttpContextProvider(): ContextProvider {
 
 export function App() {
   const [locale, setLocale] = useState<Locale>(loadInitialLocale);
+
+  // Keep <html lang> in step with the UI locale so :lang(ja) picks the JP font
+  // stack and screen readers announce the right language.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
   const [view, setView] = useState<AppView>('lobby');
   const [agentConfig, setAgentConfig] = useState<MultiAgentConfig>(loadInitialAgentConfig);
   const [modelModalOpen, setModelModalOpen] = useState(false);
